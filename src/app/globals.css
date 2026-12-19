@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Aazhi Code brand themes.
+ * Light = "Foam" (sea spray), Dark = "Deep" (the ocean at night).
+ * Brand: Deep Navy #0B1F3A · Ocean Teal #0E7490 · Wave Cyan #22D3EE · Foam #F4F8FA
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f4f8fa;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f3a;
+  --primary: #0e7490;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eef3;
+  --secondary-foreground: #0b1f3a;
+  --muted: #e8f0f4;
+  --muted-foreground: #3b4c63;
+  --accent: #d7f3f8;
+  --accent-foreground: #0b1f3a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d6e1e9;
+  --input: #cbd8e2;
+  --ring: #0e7490;
+
+  /* Brand extras */
+  --brand-navy: #0b1f3a;
+  --brand-mark: #0b1f3a;
+  --brand-wave: #0e7490;
+  --brand-glow: rgba(14, 116, 144, 0.18);
+
+  /* Footer water, from the surface down */
+  --ocean-surface: #cfe8f0;
+  --ocean-mid: #c0e0ea;
+  --ocean-floor: #a8d3e0;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1f3a;
+  --sidebar-accent: #e3eef3;
+  --sidebar-border: #d6e1e9;
+}
+
+.dark {
+  --background: #07162b;
+  --foreground: #e6eef6;
+  --card: #0b1f3a;
+  --card-foreground: #e6eef6;
+  --popover: #0b1f3a;
+  --popover-foreground: #e6eef6;
+  --primary: #22d3ee;
+  --primary-foreground: #062033;
+  --secondary: #13325c;
+  --secondary-foreground: #e6eef6;
+  --muted: #102a4c;
+  --muted-foreground: #a3b6cc;
+  --accent: #13325c;
+  --accent-foreground: #e6eef6;
+  --destructive: #f87171;
+  --destructive-foreground: #1a0505;
+  --border: #1c3a63;
+  --input: #22446f;
+  --ring: #22d3ee;
+
+  --brand-navy: #0b1f3a;
+  --brand-mark: #13325c;
+  --brand-wave: #22d3ee;
+  --brand-glow: rgba(34, 211, 238, 0.16);
+
+  --ocean-surface: #0f4a6b;
+  --ocean-mid: #0b2745;
+  --ocean-floor: #040f1f;
+
+  --sidebar: #0b1f3a;
+  --sidebar-foreground: #e6eef6;
+  --sidebar-accent: #13325c;
+  --sidebar-border: #1c3a63;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-mark: var(--brand-mark);
+  --color-brand-wave: var(--brand-wave);
+  --color-ocean-surface: var(--ocean-surface);
+  --color-ocean-mid: var(--ocean-mid);
+  --color-ocean-floor: var(--ocean-floor);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(90deg, var(--primary), var(--brand-wave));
+}
+
+/* Navbar and footer water: one wave length per loop. Stands still for reduced motion. */
+@keyframes water {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--wave-length, 100px)));
+  }
+}
+
+@utility animate-water-front {
+  animation: water var(--wave-time, 7s) linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-water-back {
+  animation: water var(--wave-time, 11s) linear infinite reverse;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
