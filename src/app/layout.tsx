@@ -6,10 +6,21 @@ import "./globals.css";
 
 import { Providers } from "@/components/providers";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/**
+ * Public address, used for absolute links such as the share image. On Vercel a missing or
+ * localhost value falls back to the project's production domain, so shared links keep working.
+ */
+function getSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercelDomain && (!configured || configured.includes("localhost"))) {
+    return `https://${vercelDomain}`;
+  }
+  return configured || "http://localhost:3000";
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Aazhi Code: Where ideas run deep",
     template: "%s · Aazhi Code",
@@ -22,6 +33,7 @@ export const metadata: Metadata = {
     siteName: "Aazhi Code",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

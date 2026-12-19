@@ -4,7 +4,7 @@
 
 **Where ideas run deep. The website and admin panel of Aazhi Code, a software studio from Sri Lanka.**
 
-[The ocean](#the-ocean) · [Admin panel](#the-admin-panel) · [How it is built](#how-it-is-built) · [Run it locally](#running-it-locally) · [Deploy](#deploying)
+[Live site](https://aazhicode.vercel.app) · [The ocean](#the-ocean) · [Admin panel](#the-admin-panel) · [How it is built](#how-it-is-built) · [Run it locally](#running-it-locally) · [Deploy](#deploying)
 
 <img src=".github/screenshots/hero-light.png" alt="Homepage in the light theme: the headline 'Software built with depth.' over an ocean of moving points" width="820" />
 
